@@ -1,42 +1,144 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import 'tailwindcss';
+
+@theme {
+  --background: #000000;
+  --foreground: #F1F5F9;
+  --color-primary-blue: #2E8BFF;
+  --color-primary-green: #00DA8E;
+  --color-primary-dark: #000000;
+  --color-text-light: #F1F5F9;
+  --color-card-gray: #111518;
+  
+  /* Transition settings for smoother animations */
+  --transition-default: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Base styles
+*/
+@layer base {
+  body {
+    @apply bg-primary-dark text-text-light;
   }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
+  
+  /*
+    Smooth scrolling
+  */
   html {
-    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  
+  /*
+    Improved focus styles for accessibility
+  */
+  *:focus-visible {
+    outline: 2px solid var(--color-primary-blue);
+    outline-offset: 2px;
   }
 }
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .glass-effect {
+    @apply bg-card-gray/50 backdrop-blur-lg border border-white/10;
+  }
+  
+  /* Smooth transitions */
+  .transition-default {
+    transition: var(--transition-default);
+  }
+  
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+  
+  .transition-slow {
+    transition: var(--transition-slow);
+  }
+  
+  /* Particle animations */
+  .particle {
+    animation: float 6s infinite ease-in-out;
+  }
+  
+  .float-animation-1 {
+    animation: float1 6s infinite ease-in-out;
+  }
+  
+  .float-animation-2 {
+    animation: float2 6s infinite ease-in-out;
+  }
+  
+  .float-animation-3 {
+    animation: float3 6s infinite ease-in-out;
+  }
+  
+  .delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .delay-4000 {
+    animation-delay: 4s;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, 10px); }
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 20px); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 20px); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Responsive breakpoints */
+@custom-media --sm (width >= 640px);
+@custom-media --md (width >= 768px);
+@custom-media --lg (width >= 1024px);
+@custom-media --xl (width >= 1280px);
+@custom-media --2xl (width >= 1536px);
